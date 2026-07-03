@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Upload</title>
+</head>
+<body>
+    <h3>Upload de arquivo</h3>
+    
+    <input type="file" id="arquivo">
+    <button onclick="enviar()">Enviar</button>
+    
+    <div id="status"></div>
+
+    <script>
+        function enviar() {
+            const input = document.getElementById('arquivo');
+            const status = document.getElementById('status');
+            
+            if (!input.files || input.files.length === 0) {
+                status.innerHTML = '❌ Nenhum arquivo selecionado.';
+                return;
+            }
+
+            const arquivo = input.files[0];
+            const formData = new FormData();
+            formData.append('arquivo', arquivo);
+
+            // Simula envio (na prática, enviaria para um servidor)
+            status.innerHTML = '⏳ Enviando...';
+
+            // Simulação de requisição (sem servidor real)
+            setTimeout(() => {
+                status.innerHTML = `✅ Arquivo "${arquivo.name}" enviado com sucesso! (${(arquivo.size / 1024).toFixed(2)} KB)`;
+            }, 800);
+        }
+    </script>
+</body>
+</html>
